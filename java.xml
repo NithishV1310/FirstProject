@@ -3,4 +3,10 @@ word = input("Enter a word: ").strip().lower()
 if word == word[::-1]:
     print("Palindrome!")
 else:
-    print("Not a palindrome.")
+print("Not a palindrome."
+)
+#!/bin/bash
+echo "User: $(whoami)"
+echo "Date: $(date)"
+echo "Disk usage:"
+df -h /
