@@ -103,19 +103,4 @@ def main():
         name, high, max_attempts = choose_level()
         result = play_round(high, max_attempts)
 
-        if result is not None:
-            best = scores.get(name)
-            if best is None or result < best:
-                scores[name] = result
-                save_scores(scores)
-                print(f"New best score for {name}!")
-            else:
-                print(f"Best score for {name}: {best}")
-
-        if input("\nPlay again? (y/n): ").strip().lower() != "y":
-            print("Thanks for playing!")
-            break
-
-
-if __name__ == "__main__":
-    main()
+<Deleted the Code>)
