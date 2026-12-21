@@ -25,4 +25,97 @@ def play(low=1, high=100):
 
 
 if __name__ == "__main__":
-    play()
+    pla
+
+  import json
+import random
+from pathlib import Path
+
+SCORE_FILE = Path("best_scores.json")
+
+LEVELS = {
+    "1": ("Easy", 50, 10),
+    "2": ("Medium", 100, 7),
+    "3": ("Hard", 500, 9),
+}
+
+
+def load_scores():
+    try:
+        return json.loads(SCORE_FILE.read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+
+
+def save_scores(scores):
+    SCORE_FILE.write_text(json.dumps(scores, indent=2))
+
+
+def choose_level():
+    print("\nChoose a difficulty:")
+    for key, (name, high, tries) in LEVELS.items():
+        print(f"  {key}. {name} (1-{high}, {tries} attempts)")
+
+    while True:
+        choice = input("Level: ").strip()
+        if choice in LEVELS:
+            return LEVELS[choice]
+        print("Please enter 1, 2 or 3.")
+
+
+def get_guess(high):
+    while True:
+        try:
+            guess = int(input(f"Your guess (1-{high}): "))
+        except ValueError:
+            print("Please enter a whole number.")
+            continue
+        if 1 <= guess <= high:
+            return guess
+        print(f"Stay between 1 and {high}.")
+
+
+def play_round(high, max_attempts):
+    """Return the number of attempts used, or None if the player lost."""
+    secret = random.randint(1, high)
+
+    for attempt in range(1, max_attempts + 1):
+        guess = get_guess(high)
+
+        if guess == secret:
+            print(f"Correct! You got it in {attempt} attempt(s).")
+            return attempt
+
+        direction = "low" if guess < secret else "high"
+        close = abs(guess - secret) <= high * 0.05
+        hint = " but very close" if close else ""
+        print(f"Too {direction}{hint}! {max_attempts - attempt} left.")
+
+    print(f"Out of attempts. The number was {secret}.")
+    return None
+
+
+def main():
+    scores = load_scores()
+    print("=== Number Guessing Game ===")
+
+    while True:
+        name, high, max_attempts = choose_level()
+        result = play_round(high, max_attempts)
+
+        if result is not None:
+            best = scores.get(name)
+            if best is None or result < best:
+                scores[name] = result
+                save_scores(scores)
+                print(f"New best score for {name}!")
+            else:
+                print(f"Best score for {name}: {best}")
+
+        if input("\nPlay again? (y/n): ").strip().lower() != "y":
+            print("Thanks for playing!")
+            break
+
+
+if __name__ == "__main__":
+    main()
