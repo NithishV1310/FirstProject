@@ -17,3 +17,4 @@ the new creation of jenkis
 scores = [42, 87, 19, 95, 63]
 print(find_max(scores))  # Output: 95
 r
+this is the end of the code and closing the console.
