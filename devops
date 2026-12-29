@@ -4,17 +4,5 @@ This is the new folde
 
 the new creation of jenkis 
 
-[200~def find_max(numbers):
-    if not numbers:
-        return None
 
-    largest = numbers[0]
-    for num in numbers[1:]:
-        if num > largest:
-            largest = num
-    return largest
-
-scores = [42, 87, 19, 95, 63]
-print(find_max(scores))  # Output: 95
-r
 this is the end of the code and closing the console.
